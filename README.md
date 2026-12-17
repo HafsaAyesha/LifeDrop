@@ -6,4 +6,4 @@ The ZIP includes the built frontend, backend and frontend source, npm lockfiles,
 
 The production build, 115 backend tests, eight Chromium rehearsal tests, local PWA checks, and a clean ZIP install and startup check passed. This release is for local evaluation with synthetic data.
 
-SHA-256 
+SHA-256 664bc591d02409b0ea6000f9444b4ec3e270326228b752d9d8ed6e5ab1b1e43b
