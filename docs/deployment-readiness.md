@@ -1,10 +1,10 @@
-# LifeDrop production deployment checks
+# LifeLine production deployment checks
 
 **Production HTTPS and cron are NOT VERIFIED.** The checkout contains no live domain, Nginx site configuration, installed crontab, or server access details. The following steps are for an authorized operator on the approved VPS. Local tests and a local HTTPS test certificate do not establish the state of that VPS.
 
 ## Blood request expiry
 
-LifeDrop compares each request's UTC deadline with the current instant. The one-shot job persists `expired` and its transition time for open, unhidden requests at or past their deadline. Manual closure and fulfilment remain separate states. Hidden records remain under moderation. The job needs no user session and sends no notifications or operator AuditLog entries. Its timestamped output reports the number of records modified or a generic failure. Failed runs exit nonzero.
+LifeLine compares each request's UTC deadline with the current instant. The one-shot job persists `expired` and its transition time for open, unhidden requests at or past their deadline. Manual closure and fulfilment remain separate states. Hidden records remain under moderation. The job needs no user session and sends no notifications or operator AuditLog entries. Its timestamped output reports the number of records modified or a generic failure. Failed runs exit nonzero.
 
 Public queries exclude overdue notices immediately. A successful cron run persists the terminal state afterward. Linked contact creation, acceptance and phone disclosure continue to require an open, public notice with a future deadline.
 

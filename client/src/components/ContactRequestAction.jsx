@@ -69,7 +69,7 @@ export default function ContactRequestAction({ contactRef, bloodGroup }) {
     return (
       <p className="mb-0" role="status">
         Request sent. Pending donor decision.
-        {submission.notificationRecorded === false && ' LifeDrop could not create the donor’s notification.'}{' '}
+        {submission.notificationRecorded === false && ' LifeLine could not create the donor’s notification.'}{' '}
         <Link to="/contact-requests/sent">View sent requests</Link>
       </p>
     );

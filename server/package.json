@@ -1,6 +1,6 @@
 {
-  "name": "lifedrop-server",
-  "version": "0.1.0",
+  "name": "lifeline-server",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "engines": {

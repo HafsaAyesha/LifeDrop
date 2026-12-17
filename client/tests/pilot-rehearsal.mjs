@@ -119,7 +119,12 @@ test('Phase 1 pilot workflows share one synthetic environment', async (t) => {
   const requesterPhone = '03110008709';
   await go(guest, '/');
   await guest.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
-  assert.equal(await guest.title(), 'LifeDrop');
+  await Promise.all([requester, donorPage, adminPage].map((page) => go(page, '/')));
+  for (const page of [guest, requester, donorPage, adminPage]) {
+    await page.getByRole('link', { name: 'LifeLine', exact: true }).waitFor();
+    await page.locator('footer').getByText('LifeLine', { exact: true }).waitFor();
+    assert.equal(await page.title(), 'LifeLine');
+  }
 
   async function waitForSharedRateBudget(minimum) {
     // All synthetic browsers use one loopback address. Respect the real API
@@ -339,12 +344,12 @@ test('Phase 1 pilot workflows share one synthetic environment', async (t) => {
     await heading(donorPage, 'Emergency blood alert');
     assert.equal(await Notification.countDocuments({ message: alert.message }), 1);
     await go(guest, '/install');
-    await heading(guest, 'Install LifeDrop');
+    await heading(guest, 'Install LifeLine');
     const manifest = await guest.evaluate(async () => (
       await fetch(document.querySelector('link[rel="manifest"]').href)
     ).json());
-    assert.equal(manifest.name, 'LifeDrop');
-    assert.equal(manifest.short_name, 'LifeDrop');
+    assert.equal(manifest.name, 'LifeLine');
+    assert.equal(manifest.short_name, 'LifeLine');
     assert.equal(manifest.start_url, './');
     assert.equal(manifest.scope, './');
     const permission = await guest.evaluate(() => Notification.permission);
@@ -360,7 +365,7 @@ test('Phase 1 pilot workflows share one synthetic environment', async (t) => {
       });
       assert.ok(paths.includes('/index.html'));
       assert.ok(paths.includes('/manifest.webmanifest'));
-      assert.ok(paths.includes('/icons/lifedrop-192.png') && paths.includes('/icons/lifedrop-512.png'));
+      assert.ok(paths.includes('/icons/lifeline-192.png') && paths.includes('/icons/lifeline-512.png'));
       assert.ok(paths.every((path) => /^\/(?:assets\/|icons\/|index\.html$|manifest\.webmanifest$)/.test(path)));
       assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
     }

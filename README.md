@@ -1,9 +1,9 @@
-# LifeDrop
+# LifeLine
 
-LifeDrop is a Pakistan-first blood donor and blood request PWA. Phase 1 includes a public donor search and blood request noticeboard, private contact requests with explicit donor consent, in-app notifications, support tickets, and administration. The release is available for local evaluation with synthetic data. Live pilot readiness depends on approved settings, administrator provisioning, and deployment verification.
+LifeLine is a Pakistan-first blood donor and blood request PWA. Phase 1 includes a public donor search and blood request noticeboard, private contact requests with explicit donor consent, in-app notifications, support tickets, and administration. The release is available for local evaluation with synthetic data. Live pilot readiness depends on approved settings, administrator provisioning, and deployment verification.
 
 - [Run the release ZIP](docs/run-the-zip.md)
-- [Project viva guide](docs/LifeDrop_Project_Viva_Guide.md)
+- [Project viva guide](docs/LifeLine_Project_Viva_Guide.md)
 - [Architecture and scope](ARCHITECTURE.md)
 - [Deployment readiness](docs/deployment-readiness.md)
 
@@ -49,13 +49,17 @@ The health check returns HTTP 200 with `data.database` set to `connected` after 
 
 `npm --prefix server start` runs Express without watch mode. `npm --prefix client run preview` serves the production build locally on port 4173 and uses the same development API target. Set the server's `APP_ORIGIN` to `http://localhost:4173` when testing writes through preview.
 
+## Upgrading an existing installation
+
+Use the same database URI and signing secret as your previous installation. The existing `lifedrop` database name, session cookie and JWT identifiers, and contact-reference and consent signing labels are kept for compatibility. This lets existing sessions, contact links, and consent records remain valid under the same configuration. The GitHub repository and its earlier release snapshots retain their original names.
+
 ## PWA caching and updates
 
 Open **Install help** at `/install` for Android, iPhone, and desktop instructions and an explanation of in-app alerts. The page offers a native install prompt when the browser makes one available. See the [PWA verification results](docs/pwa-testing.md) for the browser and device coverage.
 
 Production builds register a native service worker on HTTPS or localhost. The worker installs an exact list of public files from the Vite build: the launch HTML, hashed JavaScript and CSS, emitted public images or fonts, the manifest, and its icons. Installation fetches the files without cookies and verifies their build hashes before adding them to Cache Storage.
 
-Caches are named `bakhsh-static:<encoded scope>:<build hash>`. LifeDrop retains this cache namespace from earlier builds so activation can remove older caches for the same scope. Deploy the generated worker and the matching static files together. Serve the worker script with revalidation enabled.
+Caches are named `bakhsh-static:<encoded scope>:<build hash>`. LifeLine retains this cache namespace from earlier builds so activation can remove older caches for the same scope. Deploy the generated worker and the matching static files together. Serve the worker script with revalidation enabled.
 
 All `/api` traffic goes directly to the network with HTTP caching disabled for controlled pages. Other HTML routes, query variations, external resources, and files outside the build list are excluded from Cache Storage. An offline visit to the app launch URL can load the public shell after installation. Account access, donor search, and other API workflows require a connection. Offline requests fail, and forms are never queued for later submission.
 
@@ -63,7 +67,7 @@ When a new worker finishes installing, it waits until the old pages close or a u
 
 ## Account registration
 
-`POST /api/auth/register` accepts JSON with `phone`, `password`, and optional `email`. Provide a Pakistani mobile number in domestic `03…`, international `+923…`, or international dialing `00923…` format. Spaces and hyphens between digit groups are allowed. LifeDrop stores the number as `+923…`.
+`POST /api/auth/register` accepts JSON with `phone`, `password`, and optional `email`. Provide a Pakistani mobile number in domestic `03…`, international `+923…`, or international dialing `00923…` format. Spaces and hyphens between digit groups are allowed. LifeLine stores the number as `+923…`.
 
 Passwords must be at least 12 characters and at most 72 UTF-8 bytes. This limit prevents bcrypt from truncating the password. Provided email addresses are trimmed and lowercased.
 

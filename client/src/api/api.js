@@ -24,7 +24,7 @@ async function request(path, { method = 'GET', body, signal, cache, authenticate
     });
   } catch (error) {
     if (signal?.aborted) throw error;
-    throw new ApiError('Could not reach LifeDrop. Try again.');
+    throw new ApiError('Could not reach LifeLine. Try again.');
   }
 
   const payload = await response.json().catch(() => null);
@@ -36,7 +36,7 @@ async function request(path, { method = 'GET', body, signal, cache, authenticate
       }
     }
     throw new ApiError(
-      typeof payload?.message === 'string' ? payload.message : 'LifeDrop could not complete the request. Try again.',
+      typeof payload?.message === 'string' ? payload.message : 'LifeLine could not complete the request. Try again.',
       response.status,
       Array.isArray(payload?.errors) ? payload.errors : [],
     );

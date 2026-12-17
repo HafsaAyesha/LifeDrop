@@ -4,7 +4,7 @@ import { registerAccount, submitPasswordReset } from '../api/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const copy = {
-  login: { title: 'Sign in', intro: 'Use the mobile number linked to your LifeDrop account.', action: 'Sign in' },
+  login: { title: 'Sign in', intro: 'Use the mobile number linked to your LifeLine account.', action: 'Sign in' },
   register: { title: 'Create an account', intro: 'Get started with a Pakistani mobile number.', action: 'Create account' },
   reset: { title: 'Request password help', intro: 'An administrator must verify your identity offline before a reset can be arranged.', action: 'Request help' },
 };

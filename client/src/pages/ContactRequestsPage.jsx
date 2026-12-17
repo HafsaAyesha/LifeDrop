@@ -194,7 +194,7 @@ function ContactList({ inbox, listPath }) {
                   : <p className="mb-0">No linked blood request</p>}
                 {notificationWarning === contact.id && (
                   <p role="status" className="alert alert-warning mt-3 mb-0">
-                    Decision saved. LifeDrop could not create the requester’s notification.
+                    Decision saved. LifeLine could not create the requester’s notification.
                   </p>
                 )}
                 {inbox && contact.status === 'PENDING' && (

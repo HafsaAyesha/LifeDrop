@@ -219,7 +219,7 @@ export default function DonorSearchPage() {
             <div className="border-bottom pb-3 mb-3">
               <h2 className="h5 mb-2" id="donor-search-results" ref={resultsHeading} tabIndex={-1}>Search results</h2>
               <p className="text-secondary small mb-0">
-                Newest profiles appear first. Search applies LifeDrop’s visibility and cooldown rules.
+                Newest profiles appear first. Search applies LifeLine’s visibility and cooldown rules.
                 Qualified donation-centre staff assess final suitability.
               </p>
             </div>

@@ -61,8 +61,8 @@ export default function InstallPage() {
   return (
     <div className="noticeboard-page mx-auto">
       <header className="noticeboard-header mb-4">
-        <h1 className="mb-2">Install LifeDrop</h1>
-        <p className="mb-0">Add LifeDrop to your home screen or app launcher for quick access.</p>
+        <h1 className="mb-2">Install LifeLine</h1>
+        <p className="mb-0">Add LifeLine to your home screen or app launcher for quick access.</p>
       </header>
 
       <p>Installation depends on your browser, a secure HTTPS connection, and whether the app meets the browser’s install requirements, including a valid web app manifest.</p>
@@ -73,14 +73,14 @@ export default function InstallPage() {
         <section className="col-12 col-md-4" aria-labelledby="install-android">
           <div className="account-section h-100">
             <h2 id="install-android" className="h5">Android</h2>
-            <p>Open LifeDrop in Chrome or another supported browser. Open the browser menu, then choose <strong>Install app</strong> or <strong>Add to Home Screen</strong>.</p>
-            <p className="mb-0">If neither option appears, try opening LifeDrop directly in an up-to-date Chrome browser. You can keep using it in your browser.</p>
+            <p>Open LifeLine in Chrome or another supported browser. Open the browser menu, then choose <strong>Install app</strong> or <strong>Add to Home Screen</strong>.</p>
+            <p className="mb-0">If neither option appears, try opening LifeLine directly in an up-to-date Chrome browser. You can keep using it in your browser.</p>
           </div>
         </section>
         <section className="col-12 col-md-4" aria-labelledby="install-iphone">
           <div className="account-section h-100">
             <h2 id="install-iphone" className="h5">iPhone</h2>
-            <p className="mb-0">Open LifeDrop in Safari. Tap <strong>Share</strong>, choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong> to confirm.</p>
+            <p className="mb-0">Open LifeLine in Safari. Tap <strong>Share</strong>, choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong> to confirm.</p>
           </div>
         </section>
         <section className="col-12 col-md-4" aria-labelledby="install-desktop">
@@ -93,7 +93,7 @@ export default function InstallPage() {
 
       <details className="account-section">
         <summary className="fw-semibold">Enable Alerts</summary>
-        <p className="mt-3 mb-2">LifeDrop shows notifications inside the app. Browser push alerts are currently unavailable, and installing LifeDrop does not enable them.</p>
+        <p className="mt-3 mb-2">LifeLine shows notifications inside the app. Browser push alerts are currently unavailable, and installing LifeLine does not enable them.</p>
         <Link to="/notifications">Open in-app notifications</Link>
       </details>
     </div>

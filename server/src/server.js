@@ -40,7 +40,7 @@ try {
 
   const server = app.listen(config.PORT, config.HOST);
   await once(server, 'listening');
-  console.log(`LifeDrop API listening on http://${config.HOST}:${config.PORT}`);
+  console.log(`LifeLine API listening on http://${config.HOST}:${config.PORT}`);
 
   function shutdown() {
     server.close(async (error) => {

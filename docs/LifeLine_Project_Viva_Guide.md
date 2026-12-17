@@ -1,6 +1,6 @@
-# LifeDrop Project Viva Guide
+# LifeLine Project Viva Guide
 
-LifeDrop is a Pakistan-first web app for finding visible blood donor profiles, posting blood requests, and asking a donor for permission to share a phone number. This release is suitable for synthetic evaluation. See [current release limits](#20-current-limitations-and-pending-work) before discussing a live pilot.
+LifeLine is a Pakistan-first web app for finding visible blood donor profiles, posting blood requests, and asking a donor for permission to share a phone number. This release is suitable for synthetic evaluation. See [current release limits](#20-current-limitations-and-pending-work) before discussing a live pilot.
 
 ## Contents
 
@@ -32,13 +32,13 @@ LifeDrop is a Pakistan-first web app for finding visible blood donor profiles, p
 
 ## 1. Project introduction
 
-LifeDrop gives visitors a public noticeboard and donor search. Signed-in requesters can publish a notice or send a private contact request. Donors control their profile visibility and whether to share their phone for an individual request. Administrators handle moderation and support inside the same web application.
+LifeLine gives visitors a public noticeboard and donor search. Signed-in requesters can publish a notice or send a private contact request. Donors control their profile visibility and whether to share their phone for an individual request. Administrators handle moderation and support inside the same web application.
 
 A short pitch for the project is “Find public blood requests and donor profiles, then ask for contact privately.”
 
 ## 2. Problem statement
 
-Someone looking for blood may have to read scattered messages, telephone several organizations, and distinguish current requests from old ones. Sharing donor phone numbers publicly can lead to unwanted calls and makes later changes to consent difficult. A central noticeboard can show request deadlines and status. A private contact workflow can give donors control over when their number is disclosed. LifeDrop also directs urgent users to hospitals, registered blood banks, or local blood services.
+Someone looking for blood may have to read scattered messages, telephone several organizations, and distinguish current requests from old ones. Sharing donor phone numbers publicly can lead to unwanted calls and makes later changes to consent difficult. A central noticeboard can show request deadlines and status. A private contact workflow can give donors control over when their number is disclosed. LifeLine also directs urgent users to hospitals, registered blood banks, or local blood services.
 
 ## 3. Project objectives
 
@@ -122,7 +122,7 @@ The browser sends relative API URLs. The Vite proxy does the local routing, and 
 ## 9. File structure
 
 ```text
-LifeDrop/
+LifeLine/
   ARCHITECTURE.md
   README.md
   client/
@@ -515,7 +515,7 @@ The [ZIP run instructions](run-the-zip.md) cover the bundled build and preview p
 
 ### Project basics
 
-1. **What is LifeDrop?** It is a web application for public blood requests, donor search and private contact.
+1. **What is LifeLine?** It is a web application for public blood requests, donor search and private contact.
 2. **Who uses it?** Visitors browse, requesters post and request contact, donors manage consent, and administrators operate the app.
 3. **What is the key problem?** People need current requests and a way to reach willing donors without publishing private numbers.
 4. **Which workflow is simplest to demonstrate?** Browse the noticeboard, open a notice, and observe the deadline and unverified label.
@@ -564,7 +564,7 @@ The [ZIP run instructions](run-the-zip.md) cover the bundled build and preview p
 35. **How are notice deadlines enforced if cron is delayed?** Public visibility and linked contact queries check the deadline immediately. The job persists the expired status.
 36. **How does hiding differ from closing?** Hiding adds a visibility marker. Closing changes the persisted request to a terminal status.
 37. **Why are hospital names unverified?** Requesters enter the location as text and there is no hospital verification workflow in this release.
-38. **Where are alerts delivered?** They are inbox records inside LifeDrop.
+38. **Where are alerts delivered?** They are inbox records inside LifeLine.
 39. **When does a donation reminder appear?** An authenticated donor can claim it when the approved policy and qualifying donation make it due, once for that donation/policy combination.
 40. **How does support stay private?** Owners read their own tickets and responses. Admin support APIs require an active administrator.
 
@@ -586,7 +586,7 @@ The [ZIP run instructions](run-the-zip.md) cover the bundled build and preview p
 
 ## 24. Short viva presentation script
 
-Hello. My project is LifeDrop, a Pakistan-first web application for blood requests and private donor contact. The problem is that people looking for blood often need to find a current request or a willing donor quickly. Publicly sharing donor phone numbers can expose donors to unwanted calls. LifeDrop separates public discovery from private phone disclosure.
+Hello. My project is LifeLine, a Pakistan-first web application for blood requests and private donor contact. The problem is that people looking for blood often need to find a current request or a willing donor quickly. Publicly sharing donor phone numbers can expose donors to unwanted calls. LifeLine separates public discovery from private phone disclosure.
 
 A visitor can open the noticeboard and find current blood requests. A requester can create a notice with its location, blood group, units and deadline. Notices are shown as unverified. A donor can choose whether to make their profile public. Search displays a blood group and location, and the requester can send a contact request. The donor must explicitly agree to share their number. The server checks that the requester is the intended recipient and that the consent is still valid.
 

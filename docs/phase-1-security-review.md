@@ -1,4 +1,4 @@
-# LifeDrop Phase 1 security and privacy review
+# LifeLine Phase 1 security and privacy review
 
 This focused review used the local application, source inspection, and synthetic fixtures. It covers the controls implemented in this checkout. The live HTTPS origin, production proxy, database exposure, and operational logging were unavailable for inspection.
 

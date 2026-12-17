@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 
 function staticServiceWorker() {
   return {
-    name: 'lifedrop-static-service-worker',
+    name: 'lifeline-static-service-worker',
     apply: 'build',
     generateBundle: {
       order: 'post',

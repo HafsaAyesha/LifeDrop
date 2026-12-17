@@ -1,4 +1,4 @@
-# LifeDrop Implementation Guide
+# LifeLine Implementation Guide
 
 > **Purpose:** This document is the project's implementation reference. Read it before creating or changing code. Keep it updated when an approved architectural decision changes.
 >
@@ -6,7 +6,7 @@
 
 ## 1. Project identity and goal
 
-LifeDrop is a Pakistan-first Progressive Web App (PWA) for finding blood donors and coordinating blood requests. The first release is a usable pilot in one city.
+LifeLine is a Pakistan-first Progressive Web App (PWA) for finding blood donors and coordinating blood requests. The first release is a usable pilot in one city.
 
 The application helps people:
 - Find eligible donors by blood group, city, and area.

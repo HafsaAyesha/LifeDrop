@@ -2,7 +2,7 @@ import { Link, NavLink, Outlet } from 'react-router';
 import NotificationNavLink from '../components/NotificationNavLink.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
-const brandIcon = import.meta.env.BASE_URL + 'icons/lifedrop-192.png';
+const brandIcon = import.meta.env.BASE_URL + 'icons/lifeline-192.png';
 
 export default function PublicLayout() {
   const { user, loading } = useAuth();
@@ -14,7 +14,7 @@ export default function PublicLayout() {
         <div className="container site-nav">
           <Link className="brand" to="/">
             <img src={brandIcon} alt="" width="36" height="36" />
-            LifeDrop
+            LifeLine
           </Link>
           <nav aria-label="Main" className="site-links">
             <NavLink className="site-link" to="/donor-search">Find donors</NavLink>
@@ -39,7 +39,7 @@ export default function PublicLayout() {
       </main>
       <footer className="site-footer">
         <div className="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-4">
-          <span className="fw-bold">LifeDrop</span>
+          <span className="fw-bold">LifeLine</span>
           <Link to="/support">Support</Link>
         </div>
       </footer>

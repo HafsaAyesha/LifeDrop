@@ -1,6 +1,6 @@
 # Account request review
 
-LifeDrop records a pending request with an internal user ID, request type, and timestamp. The account request record contains no copy of the phone, email, password, verification evidence, or free-text notes. Duplicate submissions leave the existing timestamp intact.
+LifeLine records a pending request with an internal user ID, request type, and timestamp. The account request record contains no copy of the phone, email, password, verification evidence, or free-text notes. Duplicate submissions leave the existing timestamp intact.
 
 ## Password reset
 

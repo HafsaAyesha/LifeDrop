@@ -1,4 +1,4 @@
-# LifeDrop Phase 1 test plan
+# LifeLine Phase 1 test plan
 
 This map covers the current Phase 1 implementation and the release checks it still needs. Server coverage means a repository test using Node's built-in runner. Browser evidence comes from the [PWA verification report](pwa-testing.md) and does not run with the server suite. The client has a Vite build check and no repository browser-test command.
 

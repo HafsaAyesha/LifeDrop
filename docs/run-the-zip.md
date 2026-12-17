@@ -1,4 +1,4 @@
-# Run LifeDrop from the release ZIP
+# Run LifeLine from the release ZIP
 
 This package is for local evaluation with synthetic accounts. It includes a built React frontend at `client/dist/`, the client and server source, both npm lockfiles, configuration templates, and documentation.
 
@@ -8,7 +8,7 @@ Install Node.js 24 LTS with npm and MongoDB Community 8.0. Start MongoDB on `127
 
 ## Run the bundled build
 
-Extract the ZIP and open a terminal inside the extracted `LifeDrop/` directory.
+Extract the ZIP and open a terminal inside the extracted `LifeLine/` directory.
 
 ```sh
 npm --prefix server ci
@@ -42,7 +42,7 @@ With Bash, Git, tar, zip, unzip, Node.js and npm available, check out the desire
 
 ```sh
 ./scripts/package-release.sh
-sha256sum artifacts/LifeDrop-v0.1.0.zip
+sha256sum artifacts/LifeLine-v0.1.1.zip
 ```
 
 The script exports the committed tree, rebuilds the frontend, and verifies the ZIP. The default output directory is `artifacts/`. Pass a directory argument to write elsewhere.

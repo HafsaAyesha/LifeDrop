@@ -1,4 +1,4 @@
-# LifeDrop PWA verification
+# LifeLine PWA verification
 
 ## Test environment
 
@@ -9,7 +9,7 @@ The checks used Node.js 24.22.3, Vite 7.3.8, and desktop Chromium 156.0.8078.79 
 | Environment | Case | Expected | Actual | Status |
 | --- | --- | --- | --- | --- |
 | Automated build | Production output | Emit the manifest, icons, generated worker, and hashed JS/CSS | Build succeeded and the generated precache integrity values matched the emitted bytes | PASS |
-| Desktop Chromium, loopback | Manifest and icons | Serve the manifest and PNG icons and resolve launch URLs within scope | HTTP 200, LifeDrop name and short name, launch URL and scope at the app base, standalone mode, theme `#a11731`, background `#faf7f7`, and decoded PNG sizes 192 × 192 and 512 × 512 | PASS |
+| Desktop Chromium, loopback | Manifest and icons | Serve the manifest and PNG icons and resolve launch URLs within scope | HTTP 200, LifeLine name and short name, launch URL and scope at the app base, standalone mode, theme `#a11731`, background `#faf7f7`, and decoded PNG sizes 192 × 192 and 512 × 512 | PASS |
 | Desktop Chromium, local HTTPS | Installability and launch | Detect an installable production build, install it, and launch it | Chromium reported zero installability errors. Installation and launch succeeded via the DevTools Protocol in an isolated persistent profile | PASS |
 | Desktop Chromium, local HTTPS | Native menu or address-bar controls | Browser chrome offers the expected controls and completes user-driven installation | Headless automation exercised installation via the protocol. Browser chrome and its install dialog were unavailable for manual testing | NOT VERIFIED |
 | Desktop Chromium, root and `/bakhsh/` builds | Worker scope, installation and activation | Register and activate under the configured frontend base | The worker controlled the launch page and the nested build kept cached files inside its scope | PASS |
@@ -28,7 +28,7 @@ The server regression suite passed all 102 tests. The local HTTPS check used a t
 ## Repeat on physical devices and production
 
 1. Open the deployed HTTPS URL in a fresh Chrome profile on desktop and Android and in Safari on iPhone. Confirm that the certificate is trusted and that the manifest, icon URLs, and service worker script return HTTP 200.
-2. Follow **Install help** and use the actual browser controls. On Android and iPhone, launch LifeDrop from the home screen. Confirm the name, icon, launch URL, and usable layout.
+2. Follow **Install help** and use the actual browser controls. On Android and iPhone, launch LifeLine from the home screen. Confirm the name, icon, launch URL, and usable layout.
 3. In browser developer tools or remote inspection, verify worker scope and compare Cache Storage before and after testing signed-in flows with approved synthetic accounts. Check that the cache contains only the public build files.
 4. Go offline and reopen the launch URL. Verify that API-dependent workflows report a connection failure. Repeat after shipping an approved subsequent build to check the update control and old-cache cleanup.
 
@@ -39,7 +39,7 @@ The server regression suite passed all 102 tests. The local HTTPS check used a t
 | Check | Android Chrome | iPhone Safari |
 | --- | --- | --- |
 | Secure access and installation | Confirm HTTPS without a warning. Open Install help, use Chrome's installation control, and launch from the home screen. | Confirm HTTPS without a warning. Open Install help, use Share → Add to Home Screen, and launch from the home screen. |
-| Icon, scope and session | Confirm LifeDrop label, droplet icon, launch URL, installed display, session persistence after reopening, and protected pages requiring sign-in after logout. | Repeat in standalone mode. Check Safari and the home-screen app separately for session behavior. |
+| Icon, scope and session | Confirm LifeLine label, droplet icon, launch URL, installed display, session persistence after reopening, and protected pages requiring sign-in after logout. | Repeat in standalone mode. Check Safari and the home-screen app separately for session behavior. |
 | Registration and profile | Register a synthetic requester and check validation. Use an authorized test donor to edit visibility, read cooldown and verify that the pending self-check disclaimer appears. | Repeat on Safari and in installed mode where applicable. |
 | Blood requests and search | Create and view a notice with a Pakistan-time deadline. Check search filters and pagination. Confirm an overdue notice leaves public views at the deadline and appears expired in owner history after the job runs. | Repeat and verify date entry, rendered Pakistan time and the expired badge. |
 | Contact and alerts | Use two synthetic accounts to request consent. Confirm private phone disclosure only after consent and loss of linked access after expiry. Check in-app notifications and confirm Enable Alerts requests no push permission. | Repeat, including session switching, alerts disclosure and unavailable linked contact. |

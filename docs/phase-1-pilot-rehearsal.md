@@ -1,4 +1,4 @@
-# LifeDrop Phase 1 synthetic pilot rehearsal
+# LifeLine Phase 1 synthetic pilot rehearsal
 
 **Release decision — NOT READY.** Request expiry now persists in MongoDB and is verified locally. Production scheduling and HTTPS, physical-device checks, and the approvals below are still release gates.
 

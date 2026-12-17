@@ -68,7 +68,7 @@ export default function AppRoutes() {
         <Route path="*" element={
           <>
             <h1 className="h2">Page not found</h1>
-            <Link to="/">Back to LifeDrop</Link>
+            <Link to="/">Back to LifeLine</Link>
           </>
         } />
       </Route>
