@@ -5,3 +5,14 @@ dist/
 !.env.example
 *.log
 .DS_Store
+/artifacts/
+/dump/
+/backups/
+/tmp/
+.idea/
+.vscode/
+*.pem
+*.key
+*.p12
+*.pfx
+*.bson

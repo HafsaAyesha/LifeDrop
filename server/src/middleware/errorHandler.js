@@ -1,5 +1,15 @@
+import { RequestError } from '../utils/RequestError.js';
+
 export function errorHandler(error, _request, response, next) {
   if (response.headersSent) return next(error);
+
+  if (error instanceof RequestError) {
+    return response.status(error.status).json({
+      success: false,
+      message: error.message,
+      errors: error.errors,
+    });
+  }
 
   const status = error.type === 'entity.parse.failed' ? 400
     : error.type === 'entity.too.large' ? 413

@@ -1,4 +1,4 @@
-# AI Implementation Guide — Blood Donation App (MERN)
+# LifeDrop Implementation Guide
 
 > **Purpose:** This document is the project's implementation reference. Read it before creating or changing code. Keep it updated when an approved architectural decision changes.
 >
@@ -6,7 +6,7 @@
 
 ## 1. Project identity and goal
 
-Build a Pakistan-first blood donor and blood request Progressive Web App (PWA). The first release is a usable pilot in one city.
+LifeDrop is a Pakistan-first Progressive Web App (PWA) for finding blood donors and coordinating blood requests. The first release is a usable pilot in one city.
 
 The application helps people:
 - Find eligible donors by blood group, city, and area.

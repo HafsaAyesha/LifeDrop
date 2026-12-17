@@ -13,11 +13,11 @@ The cloud environment mounts the GitHub checkout at `/workspace/LifeDrop`. The p
 - `server/src/middleware/errorHandler.js` returns JSON errors without exposing internals.
 - `server/tests/health.test.js` exercises the health endpoint with a real MongoDB connection and verifies the unavailable response.
 
-Authentication middleware, user context, feature models, services, request validators, jobs, and PWA assets belong to the phase that first uses them. The full target layout is in [ARCHITECTURE.md](../ARCHITECTURE.md).
+The full target layout and feature sequencing are in [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ## Database data
 
-Use synthetic development data only. Keep MongoDB bound to loopback and keep its data directory outside the checkout. The health check pings MongoDB without writing data. A database name may only appear in MongoDB's database listing after a feature writes the first collection.
+Use synthetic development data only. Keep MongoDB bound to loopback and keep its data directory outside the checkout. The health check pings MongoDB without writing data. Registration tests create and clean up a uniquely named database on the configured MongoDB instance.
 
 ## Restart MongoDB on this cloud machine
 

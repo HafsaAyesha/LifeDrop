@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
-export function connectDatabase(uri) {
-  return mongoose.connect(uri, { serverSelectionTimeoutMS: 3000 });
+export function connectDatabase(uri, { dbName } = {}) {
+  return mongoose.connect(uri, { dbName, serverSelectionTimeoutMS: 3000 });
 }
 
 export function disconnectDatabase() {
